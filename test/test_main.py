@@ -1,6 +1,7 @@
 import pytest
 
-from src.main import ask_play_against_menace, run
+from src.main import ask_play_against_menace, run, train_menace
+from src.menace import Menace
 
 
 def test_run_completes_with_cross_winning(monkeypatch, capsys):
@@ -47,3 +48,17 @@ def test_menace_prompt_retries_invalid_answer(monkeypatch, capsys):
 
     assert ask_play_against_menace()
     assert capsys.readouterr().out.count("Please enter y or n.") == 2
+
+
+def test_train_menace_runs_a_game_and_updates_its_moves(monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda prompt: "1")
+
+    menace = train_menace()
+
+    assert isinstance(menace, Menace)
+    assert menace.history == []
+    assert any(
+        move.weight != 3
+        for next_moves in menace.state_space.values()
+        for move in next_moves
+    )
