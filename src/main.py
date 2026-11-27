@@ -55,13 +55,13 @@ def run():
         print(game.board)
         game.turn()
     else:
-        winner = game.board.winner()
+        winner = game.winner()
         for player in game.players.values():
             player.learn(winner)
         print(game.board)
 
-    if game.board.winner() != EMPTY:
-        print(f"Congrats the player {LABELS[game.board.winner()]} won the game!")
+    if game.winner() != EMPTY:
+        print(f"Congrats the player {LABELS[game.winner()]} won the game!")
     else:
         print("The game ended in a draw!")
 
