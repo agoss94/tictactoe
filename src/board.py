@@ -28,10 +28,6 @@ class Board:
     def game_over(self):
         return self.winner() != EMPTY or self.empty_fields() == set()
 
-    # 0, 1, 2
-    # 3, 4, 5
-    # 6, 7, 8
-
     def rotate(self):
         p = self.board
         return Board((
