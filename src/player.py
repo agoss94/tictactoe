@@ -1,4 +1,5 @@
 from src.errors import InvalidStateError
+from src.constants import LABELS
 
 class Player:
 
@@ -8,7 +9,8 @@ class Player:
     def move(self, board):
         while True:
             try:
-                index = int(input(f"Choose an empty field {board.empty_fields()}: "))
+                fields = ", ".join(map(str, sorted(board.empty_fields())))
+                index = int(input(f"{LABELS[self.symbol]}, choose a field ({fields}): "))
                 return board.set(index, self.symbol)
             except ValueError:
                 print("Please enter a valid number")

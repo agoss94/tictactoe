@@ -7,3 +7,6 @@ __pycache__/
 .venv/
 venv/
 .idea/
+
+# Locally trained MENACE state
+menace_state.json
