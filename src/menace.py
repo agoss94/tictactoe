@@ -1,4 +1,4 @@
-from src.constants import CROSS
+from src.constants import EMPTY
 from src.positions import all_positions
 from src.symmetry import canonical, transformer
 import random
@@ -6,10 +6,9 @@ import random
 
 class Menace:
 
-    def __init__(self, symbol=CROSS):
+    def __init__(self):
         self.state_space = all_positions(canonical)
         self.history = []
-        self.symbol = symbol
         for next_moves in self.state_space.values():
             for move in next_moves:
                 move.weight = 3
@@ -23,13 +22,13 @@ class Menace:
         return f(result)
 
     def learn(self, winner):
-        if winner == self.symbol:
-            adjustment = 3
-        elif winner == 0:
-            adjustment = 1
-        else:
-            adjustment = -1
         for move in self.history:
+            if winner == move.last_symbol():
+                adjustment = 3
+            elif winner == EMPTY:
+                adjustment = 1
+            else:
+                adjustment = -1
             move.weight = max(1, move.weight + adjustment)
         self.history.clear()
 

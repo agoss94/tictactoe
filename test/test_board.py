@@ -77,6 +77,17 @@ def test_set_symbol():
     assert expected == new_board.board
 
 
+def test_last_symbol_tracks_the_last_player():
+    empty = Board()
+    after_cross = empty.set(0, CROSS)
+    after_circle = after_cross.set(4, CIRCLE)
+
+    assert empty.last_symbol() == EMPTY
+    assert after_cross.last_symbol() == CROSS
+    assert after_circle.last_symbol() == CIRCLE
+    assert after_circle.rotate().last_symbol() == CIRCLE
+
+
 def test_empty_fields():
     board = Board((
         EMPTY, CROSS, CIRCLE,

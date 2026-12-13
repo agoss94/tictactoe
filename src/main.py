@@ -18,16 +18,14 @@ def train_menace():
         try:
             training_games = int(input("How many games should menace train? "))
             index = 0
-            menace_x = Menace(CROSS)
-            menace_o = Menace(CIRCLE)
+            menace = Menace()
             while index < training_games:
-                game = Game(menace_x, menace_o)
+                game = Game(menace, menace)
                 while not game.game_over():
                     game.turn()
-                menace_o.learn(game.winner())
-                menace_x.learn(game.winner())
+                menace.learn(game.winner())
                 index += 1
-            return menace_x
+            return menace
         except ValueError:
             print("Invalid number close program")
 

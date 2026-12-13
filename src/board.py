@@ -13,6 +13,11 @@ class Board:
                 return value
         return 0
 
+    def last_symbol(self):
+        if all(value == EMPTY for value in self.board):
+            return EMPTY
+        return CROSS if self.board.count(CROSS) > self.board.count(CIRCLE) else CIRCLE
+
     def set(self, index, symbol):
         if symbol not in (CROSS, CIRCLE):
             raise InvalidSymbolError("Can only set CROSS or CIRCLE")
