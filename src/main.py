@@ -4,10 +4,7 @@ from src.constants import EMPTY, LABELS, CIRCLE, CROSS
 from src.game import Game
 from src.player import Player
 from src.menace import Menace
-from src.training import load_state_space, save_state_space, train
-
-
-STATE_SPACE_PATH = Path(__file__).resolve().parent.parent / "menace_state.json"
+from src.training import STATE_SPACE_PATH, load_state_space, save_state_space, train
 
 
 def ask_play_against_menace():

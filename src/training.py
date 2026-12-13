@@ -1,7 +1,11 @@
 import json
+from pathlib import Path
 
 from src.board import Board
 from src.game import Game
+
+
+STATE_SPACE_PATH = Path(__file__).resolve().parent.parent / "menace_state.json"
 
 
 def train(menace, games):
